@@ -1,0 +1,114 @@
+<app-public-navbar></app-public-navbar>
+
+<section class="h-screen pt-15 overflow-hidden">
+  <div class="h-full flex">
+    <!-- Lado izquierdo - Formulario -->
+    <div class="w-full lg:w-1/2 flex items-center justify-center bg-gray-50 p-8">
+      <div class="w-full max-w-md">
+        <h3 class="text-3xl font-bold text-gray-900 mb-2 text-center">Bienvenido de Vuelta</h3>
+
+        <!-- FORMULARIO FUNCIONAL -->
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-5 mt-8">
+          <div *ngIf="errorMessage" class="bg-red-50 border border-red-300 text-red-700 px-4 py-3 rounded-lg" role="alert">
+            <span class="font-medium">{{ errorMessage }}</span>
+          </div>
+
+          <!-- USUARIO -->
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Usuario</label>
+            <input id="email" type="text" formControlName="email" autocomplete="email"
+              placeholder="Ingresa tu usuario"
+              class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <p *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" class="mt-1 text-sm text-red-600">
+              Por favor, introduce un usuario válido.
+            </p>
+          </div>
+
+          <!-- CONTRASEÑA -->
+          <div>
+            <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Contraseña</label>
+            <input id="password" type="password" formControlName="password" placeholder="Ingresa tu contraseña"
+              class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <p *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="mt-1 text-sm text-red-600">
+              La contraseña es obligatoria.
+            </p>
+          </div>
+
+          <!-- SELECCIÓN DE ROL -->
+          <div class="space-y-1">
+            <label for="role_name" class="block text-sm font-medium text-gray-700 mb-2">Acceder como</label>
+            <select id="role_name" formControlName="role_name" required
+              class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none bg-white transition duration-150 ease-in-out">
+              <option [ngValue]="null" disabled>Selecciona el rol de la sesión</option>
+              <option *ngFor="let role of availableRoles" [ngValue]="role">{{ role }}</option>
+            </select>
+            <p *ngIf="loginForm.get('role_name')?.invalid && loginForm.get('role_name')?.touched" class="mt-1 text-sm text-red-600">
+              Debes seleccionar el rol con el que deseas acceder.
+            </p>
+          </div>
+
+          <div class="text-left">
+            <a href="#" class="text-blue-600 hover:underline text-sm font-medium">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <!-- BOTONES -->
+          <div class="flex gap-4 pt-2">
+            <button type="submit" [disabled]="loginForm.invalid"
+              class="flex-1 bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed">
+              Iniciar Sesión
+            </button>
+
+            <!-- Este botón abre la animación y luego navega -->
+            <button type="button" (click)="goToRegister($event)"
+              class="flex-1 bg-gray-200 text-gray-700 font-semibold py-3 rounded-lg hover:bg-gray-300 transition">
+              Registrarse
+            </button>
+          </div>
+
+          <p class="text-center text-gray-600 text-sm pt-2">
+            ¿No tienes una cuenta?
+            <button type="button" (click)="goToRegister($event)" class="text-blue-600 hover:underline font-semibold">
+              Regístrate
+            </button>
+          </p>
+
+          <div class="text-center text-gray-500 text-sm">
+            <a routerLink="/landing" class="hover:underline">Volver al inicio</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Lado derecho - Panel azul con animación mejorada y curva -->
+    <div class="hidden lg:block lg:w-1/2 relative overflow-hidden blue-panel login-blue-panel" [ngClass]="bluePanelClass">
+      <!-- Contenido del panel -->
+      <div class="absolute inset-0 flex items-center justify-center p-12 text-white text-center z-10">
+        <div class="max-w-sm">
+          <h2 class="text-4xl font-bold mb-4">Bienvenido a AITE</h2>
+          <p class="text-blue-100 mb-8">Inicia sesión para acceder a tu cuenta y descubrir todas las funcionalidades de nuestra plataforma.</p>
+        </div>
+      </div>
+      
+      <!-- Efecto de ola en la parte inferior -->
+      <div class="absolute bottom-0 left-0 w-full">
+        <svg viewBox="0 0 1440 120" fill="none" class="w-full h-auto">
+          <path d="M0 60L60 70C120 80 240 100 360 90C480 80 600 40 720 20C840 0 960 0 1080 20C1200 40 1320 80 1380 90L1440 100V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V60Z" fill="#f9fafb" fill-opacity="0.9"/>
+        </svg>
+      </div>
+      
+      <!-- Efecto de burbujas flotantes -->
+      <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute w-8 h-8 rounded-full bg-white opacity-10 animate-float" style="top: 20%; left: 20%; animation-delay: 0s;"></div>
+        <div class="absolute w-12 h-12 rounded-full bg-white opacity-10 animate-float" style="top: 60%; left: 40%; animation-delay: 2s; animation-duration: 8s;"></div>
+        <div class="absolute w-6 h-6 rounded-full bg-white opacity-10 animate-float" style="top: 30%; left: 70%; animation-delay: 4s; animation-duration: 10s;"></div>
+      </div>
+      
+      <!-- Curva blanca en el lado izquierdo -->
+      <div class="curve-left">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M0 0C83 28 86 58 0 100L0 100 0 0Z" fill="#f9fafb" />
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>

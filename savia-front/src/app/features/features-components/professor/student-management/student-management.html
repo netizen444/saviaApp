@@ -1,0 +1,73 @@
+<div class="max-w-3xl mx-auto mt-10 bg-white p-6 rounded-2xl shadow">
+  <h2 class="text-2xl font-semibold mb-4">Gestión de estudiantes</h2>
+
+  <!-- Seleccionar estudiante -->
+  <div class="mb-4">
+    <label class="block mb-1 font-medium">Seleccionar estudiante:</label>
+    <select [(ngModel)]="selectedStudentId" (change)="onStudentChange()" class="border p-2 w-full rounded">
+      <option value="" disabled selected>Selecciona un estudiante</option>
+      @for (student of students(); track student.id) {
+        <option [value]="student.id">{{ student.name }} - {{ student.email }}</option>
+      }
+    </select>
+  </div>
+
+  @if (selectedStudentId()) {
+    <!-- Subir archivo -->
+    <div class="mb-6">
+      <label class="block mb-1 font-medium">Subir archivo (Excel o PDF):</label>
+      <input type="file" (change)="onFileSelected($event)" class="border p-2 w-full rounded mb-2" />
+      <button (click)="uploadFile()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+        Subir archivo
+      </button>
+    </div>
+
+    <!-- Agregar comentario -->
+    <div class="mb-6">
+      <label class="block mb-1 font-medium">Agregar comentario:</label>
+      <textarea [(ngModel)]="comment" class="border p-2 w-full rounded mb-2" rows="3"></textarea>
+      <button (click)="addComment()" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+        Agregar comentario
+      </button>
+    </div>
+
+    <hr class="my-4" />
+
+    <!-- Archivos subidos -->
+    <h3 class="text-lg font-semibold mb-2">Archivos subidos</h3>
+    @if (loading()) {
+      <p class="text-gray-500">Cargando datos...</p>
+    } @else if (files().length > 0) {
+      <ul class="divide-y divide-gray-200">
+        @for (file of files(); track file.id) {
+          <li class="py-2 flex justify-between">
+            <span>{{ file.file_type | uppercase }} — {{ file.file_path.split('/').pop() }}</span>
+            <a [href]="'http://localhost:8000/storage/' + file.file_path" target="_blank" class="text-blue-600 hover:underline">Ver</a>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="text-gray-500 text-sm">No hay archivos aún.</p>
+    }
+
+    <!-- Comentarios -->
+    <h3 class="text-lg font-semibold mt-6 mb-2">Comentarios del profesor</h3>
+    @if (comments().length > 0) {
+      <ul class="divide-y divide-gray-200">
+        @for (c of comments(); track c.id) {
+          <li class="py-2">
+            <p class="text-gray-700">{{ c.comment }}</p>
+            <p class="text-xs text-gray-400">{{ c.created_at | date:'short' }}</p>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="text-gray-500 text-sm">Aún no hay comentarios.</p>
+    }
+
+    <!-- Mensaje general -->
+    @if (message()) {
+      <p class="mt-4 text-center text-sm text-gray-700">{{ message() }}</p>
+    }
+  }
+</div>

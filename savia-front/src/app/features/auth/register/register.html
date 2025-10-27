@@ -1,0 +1,121 @@
+<app-public-navbar />
+
+<section class="h-screen pt-15 overflow-hidden">
+  <div class="min-h-screen flex">
+    <!-- Lado izquierdo - Panel azul con animación mejorada y curva -->
+    <div class="hidden lg:block lg:w-1/2 relative overflow-hidden blue-panel register-blue-panel" [ngClass]="bluePanelClass">
+      <!-- Contenido del panel -->
+      <div class="absolute inset-0 flex items-center justify-center p-12 text-white text-center z-10">
+        <div class="max-w-sm">
+          <h2 class="text-4xl font-bold mb-4">Únete a AITE</h2>
+          <p class="text-blue-100 mb-8">Crea tu cuenta para acceder a todas las funcionalidades de nuestra plataforma educativa.</p>
+        </div>
+      </div>
+      
+      <!-- Efecto de ola en la parte inferior -->
+      <div class="absolute bottom-0 left-0 w-full">
+        <svg viewBox="0 0 1440 120" fill="none" class="w-full h-auto">
+          <path d="M0 60L60 70C120 80 240 100 360 90C480 80 600 40 720 20C840 0 960 0 1080 20C1200 40 1320 80 1380 90L1440 100V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V60Z" fill="#f9fafb" fill-opacity="0.9"/>
+        </svg>
+      </div>
+      
+      <!-- Efecto de burbujas flotantes -->
+      <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute w-8 h-8 rounded-full bg-white opacity-10 animate-float" style="top: 20%; left: 20%; animation-delay: 0s;"></div>
+        <div class="absolute w-12 h-12 rounded-full bg-white opacity-10 animate-float" style="top: 60%; left: 40%; animation-delay: 2s; animation-duration: 8s;"></div>
+        <div class="absolute w-6 h-6 rounded-full bg-white opacity-10 animate-float" style="top: 30%; left: 70%; animation-delay: 4s; animation-duration: 10s;"></div>
+      </div>
+      
+      <!-- Curva blanca en el lado derecho -->
+      <div class="curve-right">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M100 0Q17 47 100 100L100 0Z" fill="#f9fafb" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Lado derecho - Formulario -->
+    <div class="w-full lg:w-1/2 flex items-center justify-center bg-gray-50 p-8">
+      <div class="w-full max-w-md">
+        <h3 class="text-3xl font-bold text-gray-900 mb-2 text-center">Crea tu Cuenta</h3>
+
+        <form [formGroup]="registerForm" (ngSubmit)="register()" class="space-y-4 mt-8">
+          <!-- BOTONES DE ROL -->
+          <div class="flex gap-4 mb-6">
+            <button type="button"
+              (click)="registerForm.patchValue({role: 'profesor'})"
+              [class.bg-blue-600]="registerForm.get('role')?.value === 'profesor'"
+              [class.text-white]="registerForm.get('role')?.value === 'profesor'"
+              [class.bg-white]="registerForm.get('role')?.value !== 'profesor'"
+              [class.text-gray-700]="registerForm.get('role')?.value !== 'profesor'"
+              class="flex-1 border border-gray-300 font-medium py-2.5 rounded-lg transition">
+              Profesor
+            </button>
+            <button type="button"
+              (click)="registerForm.patchValue({role: 'estudiante'})"
+              [class.bg-blue-600]="registerForm.get('role')?.value === 'estudiante'"
+              [class.text-white]="registerForm.get('role')?.value === 'estudiante'"
+              [class.bg-white]="registerForm.get('role')?.value !== 'estudiante'"
+              [class.text-gray-700]="registerForm.get('role')?.value !== 'estudiante'"
+              class="flex-1 border border-gray-300 font-medium py-2.5 rounded-lg transition">
+              Estudiante
+            </button>
+          </div>
+
+          <!-- NOMBRE -->
+          <div>
+            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Usuario</label>
+            <input id="name" type="text" formControlName="name" required
+              placeholder="Elige un nombre de usuario"
+              class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <!-- EMAIL -->
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Correo Electrónico</label>
+            <input id="email" type="email" formControlName="email" required
+              placeholder="Ingresa tu correo electrónico"
+              class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <!-- CONTRASEÑA -->
+          <div>
+            <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Contraseña</label>
+            <input id="password" type="password" formControlName="password" required
+              placeholder="Crea una contraseña"
+              class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <!-- CONFIRMAR CONTRASEÑA -->
+          <div>
+            <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-2">
+              Confirmar Contraseña
+            </label>
+            <input id="password_confirmation" type="password" formControlName="password_confirmation" required
+              placeholder="Confirma tu contraseña"
+              class="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <!-- BOTÓN REGISTRARSE -->
+          <button type="submit" [disabled]="registerForm.invalid"
+            class="w-full bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed mt-6">
+            Registrarse
+          </button>
+
+          <!-- ENLACE A LOGIN -->
+          <p class="text-center text-gray-600 text-sm pt-2">
+            ¿Ya tienes una cuenta?
+            <button type="button" (click)="goToLogin($event)" class="text-blue-600 hover:underline font-semibold">
+              Iniciar Sesión
+            </button>
+          </p>
+
+          <!-- VOLVER AL INICIO -->
+          <div class="text-center text-gray-500 text-sm">
+            <a routerLink="/landing" class="hover:underline">Volver al inicio</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

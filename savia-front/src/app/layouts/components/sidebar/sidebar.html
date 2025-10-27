@@ -1,0 +1,43 @@
+<aside class="flex flex-col h-screen w-72 bg-white border-r border-gray-100 shadow-xl rounded-r-3xl overflow-hidden">
+    <div
+        class="flex items-center justify-center h-20 px-6 border-b border-gray-100 bg-white shadow-lg z-10">
+        <a routerLink="/"
+            class="text-4xl font-extrabold text-gray-900 tracking-tight transition-colors duration-300 transform hover:scale-[1.03]">
+            AITE
+        </a>
+    </div>
+
+    <ul class="flex-1 overflow-y-auto pt-6 pb-4 scrollbar-none">
+        @for (item of (filteredMenuItems$ | async); track item.text) {
+        <li>
+            <a [routerLink]="item.path" routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                class="flex items-center gap-4 pl-8 pr-6 py-3.5 
+                       text-gray-700 font-medium 
+                       hover:bg-blue-50 hover:text-blue-700 
+                       transition-all duration-200 ease-in-out group 
+                       active:bg-blue-100 active:text-blue-800 border-l-4 border-transparent hover:border-blue-500
+                       active:border-blue-700">
+                
+                <span class="w-5 h-5 flex items-center justify-center text-xl text-gray-400 group-hover:text-blue-600 transition-colors duration-200">
+                    <i class="far fa-circle"></i> </span>
+                
+                <div class="text">
+                    {{ item.text }}
+                </div>
+            </a>
+        </li>
+        }
+    </ul>
+
+    <div class="border-t border-gray-100 px-6 py-4 bg-gray-50/80 shadow-inner z-10">
+        <a routerLink="/logout"
+            class="flex items-center justify-center w-full px-4 py-3.5 rounded-xl text-white font-bold 
+                   bg-gradient-to-r from-red-600 to-red-700 
+                   transition-all duration-300 
+                   shadow-lg shadow-red-600/50 
+                   transform hover:scale-[1.02] active:scale-[0.98] active:shadow-md">
+            Cerrar Sesión
+        </a>
+    </div>
+</aside>

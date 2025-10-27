@@ -1,0 +1,69 @@
+<div class="relative min-h-screen bg-gray-900 text-white p-4 sm:p-8 flex items-center justify-center font-sans">
+  <div class="w-full max-w-2xl bg-gray-800 rounded-2xl shadow-2xl overflow-hidden animate-fade-in-up transition-all duration-300">
+    <div class="p-6 sm:p-8">
+      <div class="flex items-center space-x-4 mb-6">
+        <div class="h-10 w-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center text-lg font-bold">AI</div>
+        <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-sky-500">
+          Orizzonter Assistant by Dan Muñoz
+        </h2>
+      </div>
+
+      <p class="text-sm text-gray-400 mb-6">
+        Soy tu asistente virtual. Cuéntame el tema del curso que quieres crear.
+      </p>
+
+      <div class="space-y-6">
+        @if (aiResponse) {
+          <div class="bg-gray-700 p-4 rounded-xl border border-gray-600 shadow-inner">
+            <h3 class="text-xl font-bold mb-2 text-teal-300">Respuesta de la IA:</h3>
+            <p class="text-gray-200 leading-relaxed whitespace-pre-wrap">{{ aiResponse }}</p>
+          </div>
+        }
+
+        @if (isLoading) {
+          <div class="flex items-center justify-center">
+            <svg class="animate-spin h-8 w-8 text-indigo-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span class="ml-3 text-indigo-400">Generando tu curso...</span>
+          </div>
+        }
+
+        @if (errorMessage) {
+          <div class="bg-red-900 p-4 rounded-xl border border-red-700 shadow-inner">
+            <p class="text-red-300">{{ errorMessage }}</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="p-6 sm:p-8 border-t border-gray-700">
+      <form (ngSubmit)="submitToAI()" class="flex flex-col sm:flex-row gap-4">
+        <textarea
+          [(ngModel)]="inputText"
+          name="inputText"
+          rows="1"
+          placeholder="Ej: Crear un curso de desarrollo en Angular."
+          required
+          class="flex-grow resize-none p-4 rounded-xl bg-gray-700 text-gray-100 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all duration-200 border border-transparent focus:border-indigo-500"
+        ></textarea>
+        <button 
+          type="submit" 
+          [disabled]="!inputText || isLoading" 
+          class="px-8 py-4 rounded-xl font-bold transition-all duration-300 
+                 bg-gradient-to-r from-blue-500 to-indigo-600 text-white 
+                 hover:from-blue-600 hover:to-indigo-700 
+                 disabled:opacity-50 disabled:cursor-not-allowed disabled:from-gray-600 disabled:to-gray-700 
+                 shadow-lg hover:shadow-xl"
+        >
+          @if (isLoading) {
+            <span>Procesando...</span>
+          } @else {
+            <span>Enviar</span>
+          }
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

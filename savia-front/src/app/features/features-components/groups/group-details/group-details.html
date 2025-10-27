@@ -1,0 +1,42 @@
+<div class="max-w-3xl mx-auto mt-10 bg-white shadow-lg rounded-2xl p-6">
+  @if (loading()) {
+    <p class="text-center text-gray-500">Cargando grupo...</p>
+  } @else if (group()) {
+    <div>
+      <h2 class="text-2xl font-bold mb-2">{{ group().name }}</h2>
+      <p class="text-gray-700"><strong>Materia:</strong> {{ group().subject }}</p>
+      <p class="text-gray-700"><strong>Código:</strong> {{ group().code }}</p>
+      <p class="text-gray-700"><strong>Fechas:</strong> {{ group().start_date }} - {{ group().end_date }}</p>
+    </div>
+
+    <div class="mt-6">
+      <h3 class="text-lg font-semibold mb-2">Integrantes del grupo</h3>
+
+      @if (members().length === 0) {
+        <p class="text-gray-500 text-sm">No hay estudiantes aún.</p>
+      } @else {
+        <ul class="divide-y divide-gray-200">
+          @for (student of members(); track student.id) {
+            <li class="py-2 flex justify-between items-center">
+              <span>{{ student.name }} - {{ student.email }}</span>
+
+              <!-- Botón solo visible para profesor -->
+              <button
+                class="text-red-600 hover:text-red-800 text-sm"
+                (click)="removeStudent(student.id)"
+              >
+                Eliminar
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+
+    @if (message()) {
+      <p class="mt-4 text-center text-sm text-gray-700">{{ message() }}</p>
+    }
+  } @else {
+    <p class="text-center text-gray-500">{{ message() }}</p>
+  }
+</div>

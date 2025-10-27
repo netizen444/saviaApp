@@ -1,0 +1,90 @@
+<section class="max-w-2xl mx-auto mt-10 p-6 bg-white rounded-2xl shadow-md">
+  <h2 class="text-2xl font-semibold mb-4">Crear nuevo grupo</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-4">
+    <div>
+      <label class="block font-medium mb-1">Nombre del grupo</label>
+      <input
+        type="text"
+        formControlName="name"
+        class="w-full border p-2 rounded-md"
+        placeholder="Ej: Grupo A - Álgebra"
+      />
+      @if (f['name'].touched && f['name'].invalid) {
+        <p class="text-red-500 text-sm">El nombre es obligatorio</p>
+      }
+    </div>
+
+    <div>
+      <label class="block font-medium mb-1">Asignatura</label>
+      <input
+        type="text"
+        formControlName="subject"
+        class="w-full border p-2 rounded-md"
+        placeholder="Ej: Matemáticas"
+      />
+      @if (f['subject'].touched && f['subject'].invalid) {
+        <p class="text-red-500 text-sm">La asignatura es obligatoria</p>
+      }
+    </div>
+
+    <div>
+      <label class="block font-medium mb-1">Descripción</label>
+      <textarea
+        formControlName="description"
+        class="w-full border p-2 rounded-md"
+        rows="3"
+        placeholder="Describe brevemente el grupo..."
+      ></textarea>
+    </div>
+
+    <div>
+      <label class="block font-medium mb-1">Código del grupo</label>
+      <input
+        type="text"
+        formControlName="code"
+        class="w-full border p-2 rounded-md"
+        placeholder="Ej: MATH2025"
+      />
+      @if (f['code'].touched && f['code'].invalid) {
+        <p class="text-red-500 text-sm">El código es obligatorio</p>
+      }
+    </div>
+
+    <div class="flex gap-4">
+      <div class="flex-1">
+        <label class="block font-medium mb-1">Fecha de inicio</label>
+        <input type="date" formControlName="start_date" class="w-full border p-2 rounded-md" />
+      </div>
+
+      <div class="flex-1">
+        <label class="block font-medium mb-1">Fecha de finalización</label>
+        <input type="date" formControlName="end_date" class="w-full border p-2 rounded-md" />
+      </div>
+    </div>
+
+    <div class="flex">
+      <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 w-full transition"
+        [disabled]="isLoading()">
+        @if (isLoading()) {
+        <span>Cargando...</span>
+        } @else {
+        <span>Crear grupo</span>
+        }
+      </button>
+      <button routerLink="/list-groups"
+        class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 w-full transition">
+        Cancelar
+      </button>
+    </div>
+
+  </form>
+
+  @if (message()) {
+    <p class="mt-4 text-green-600">{{ message() }}</p>
+  }
+
+  @if (error()) {
+    <p class="mt-4 text-red-600">{{ error() }}</p>
+  }
+</section>

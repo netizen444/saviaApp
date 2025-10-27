@@ -1,0 +1,29 @@
+<div class="max-w-3xl mx-auto mt-10 bg-white shadow-lg rounded-2xl p-6">
+  <h2 class="text-2xl font-bold mb-4 text-gray-800">Mis Grupos</h2>
+
+  @if (loading()) {
+    <p class="text-center text-gray-500">Cargando grupos...</p>
+  } @else if (groups().length > 0) {
+    <ul class="divide-y divide-gray-200">
+      @for (group of groups(); track group.id) {
+        <li class="py-3 flex justify-between items-center">
+          <div>
+            <p class="font-semibold text-gray-800">{{ group.name }}</p>
+            <p class="text-sm text-gray-600">Materia: {{ group.subject }}</p>
+          </div>
+          <a
+            [routerLink]="['/student-groups', group.id]"
+            class="text-blue-600 hover:text-blue-800 text-sm font-medium"
+            >Ver detalles</a
+          >
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="text-center text-gray-500">No estás inscrito en ningún grupo todavía.</p>
+  }
+
+  @if (message()) {
+    <p class="mt-4 text-center text-sm text-gray-700">{{ message() }}</p>
+  }
+</div>

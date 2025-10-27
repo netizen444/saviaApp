@@ -1,0 +1,42 @@
+<div class="max-w-md mx-auto mt-10 bg-white shadow-lg rounded-2xl p-6">
+  <h2 class="text-xl font-semibold text-center mb-4">Unirse a un grupo</h2>
+
+  <form (ngSubmit)="joinGroup()" class="space-y-4">
+    <div>
+      <label class="block mb-1 text-sm font-medium text-gray-700"
+        >Código del grupo:</label
+      >
+      <input
+        [(ngModel)]="groupCode"
+        name="groupCode"
+        placeholder="Ej: ORZ-ABCD"
+        class="border rounded-lg w-full p-2 focus:outline-none focus:ring focus:ring-blue-200"
+      />
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="loading()"
+      class="bg-blue-600 hover:bg-blue-700 text-white font-medium w-full py-2 rounded-lg transition"
+    >
+      @if (loading()) {
+        <span>⏳ Uniéndote...</span>
+      } @else {
+        <span>Unirme al grupo</span>
+      }
+    </button>
+  </form>
+
+  @if (message()) {
+    <p class="mt-4 text-center text-sm text-gray-700">{{ message() }}</p>
+  }
+
+  @if (joinedGroup()) {
+    <div class="mt-6 border-t pt-4">
+      <h3 class="font-semibold mb-2">Detalles del grupo:</h3>
+      <p><strong>Nombre:</strong> {{ joinedGroup().name }}</p>
+      <p><strong>Materia:</strong> {{ joinedGroup().subject }}</p>
+      <p><strong>Código:</strong> {{ joinedGroup().code }}</p>
+    </div>
+  }
+</div>

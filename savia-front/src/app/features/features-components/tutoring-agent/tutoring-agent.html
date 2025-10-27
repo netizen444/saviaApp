@@ -1,0 +1,76 @@
+<div class="tutor-container max-w-3xl mx-auto p-6 bg-white shadow-lg rounded-lg">
+  <h2 class="text-2xl font-bold mb-6 text-center">🧠 Agente de Tutoría Inteligente</h2>
+
+  <form (ngSubmit)="onSubmit()" class="input-form space-y-4">
+    <div class="flex flex-col">
+      <label class="mb-1 font-medium text-gray-700">Nombre del estudiante:</label>
+      <input
+        [(ngModel)]="studentName"
+        name="name"
+        required
+        class="border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+      />
+    </div>
+
+    <div class="flex flex-col">
+      <label class="mb-1 font-medium text-gray-700">Tema de estudio:</label>
+      <input
+        [(ngModel)]="topic"
+        name="topic"
+        placeholder="Ej: Ciclo de vida del software"
+        required
+        class="border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+      />
+    </div>
+
+    <div class="flex flex-col">
+      <label class="mb-1 font-medium text-gray-700">Tu respuesta:</label>
+      <textarea
+        [(ngModel)]="studentResponse"
+        name="response"
+        rows="4"
+        placeholder="Escribe tu explicación aquí..."
+        required
+        class="border border-gray-300 rounded-md p-2 focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none"
+      ></textarea>
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="isLoading"
+      class="w-full bg-blue-500 text-white font-semibold py-2 rounded-md hover:bg-blue-600 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+    >
+      {{ isLoading ? 'Analizando...' : 'Enviar a tutoría' }}
+    </button>
+  </form>
+
+  @if (error) {
+    <div class="mt-4 text-red-600 font-medium">{{ error }}</div>
+  }
+
+  @if (isLoading) {
+    <div class="mt-4 text-gray-600 font-medium flex items-center gap-2">
+      🔍 Analizando tu comprensión...
+    </div>
+  }
+
+  @if (aiFeedback) {
+    <div class="feedback-section mt-6 bg-gray-50 p-4 rounded-lg shadow-inner">
+      <h3 class="text-xl font-bold mb-4">💡 Retroalimentación del Tutor</h3>
+      <div class="feedback-parts space-y-4">
+        @for (part of splitFeedback(); track $index) {
+          <div class="feedback-part p-3 bg-white rounded-md shadow">
+            @if ($index === 0) {
+              <h4 class="font-semibold text-gray-800 mb-2">1. Diagnóstico explicado</h4>
+            } @else if ($index === 1) {
+              <h4 class="font-semibold text-gray-800 mb-2">2. Recomendación de recurso</h4>
+            } @else if ($index === 2) {
+              <h4 class="font-semibold text-gray-800 mb-2">3. Mensaje motivacional</h4>
+            }
+            <p class="text-gray-700">{{ part }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>
